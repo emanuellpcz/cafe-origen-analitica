@@ -110,3 +110,6 @@ Para las demás consultas, el modelo conserva las cuatro ciudades, los cinco pro
 4. **Totales, máximo y consultas directas.** Los indicadores con acumuladores solo guardan unos pocos valores. La primera venta requiere una lectura incluso con un historial grande.
 
 **Punto de comparación para el MiniReto 9.** En la muestra, la versión actual devuelve C01, C02 y C03. Una futura versión debe identificar los mismos códigos. Si cambia el orden en que los encuentra, compara copias ordenadas de sus resultados.
+
+
+
