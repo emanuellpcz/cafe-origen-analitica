@@ -414,6 +414,80 @@ function primerClienteUnico(ventas) {
     return null;
 }
 
+function mejorSemanaBruta(dias, k) {
+  if (!dias || dias.length === 0 || k <= 0 || k > dias.length) {
+    return { indiceInicio: -1, total: 0 };
+  }
+
+  let maxSuma = -Infinity;
+  let mejorIndice = 0;
+
+  for (let i = 0; i <= dias.length - k; i++) {
+    let suma = 0;
+    for (let j = i; j < i + k; j++) {
+      suma += dias[j];
+    }
+    if (suma > maxSuma) {
+      maxSuma = suma;
+      mejorIndice = i;
+    }
+  }
+
+  return { indiceInicio: mejorIndice, total: maxSuma };
+}
+
+function mejorSemana(dias, k) {
+  if (!dias || dias.length === 0 || k <= 0 || k > dias.length) {
+    return { indiceInicio: -1, total: 0 };
+  }
+
+  // Calcular la primera ventana de tamaño k
+  let sumaActual = 0;
+  for (let i = 0; i < k; i++) {
+    sumaActual += dias[i];
+  }
+
+  let maxSuma = sumaActual;
+  let mejorIndice = 0;
+
+  // Deslizar la ventana
+  for (let i = k; i < dias.length; i++) {
+    sumaActual = sumaActual - dias[i - k] + dias[i];
+    if (sumaActual > maxSuma) {
+      maxSuma = sumaActual;
+      mejorIndice = i - k + 1;
+    }
+  }
+
+  return { indiceInicio: mejorIndice, total: maxSuma };
+}
+
+function parMasCercano(preciosCatalogo, presupuesto) {
+  // Ordenar precios de menor a mayor numéricamente
+  const ordenados = [...preciosCatalogo].sort((a, b) => a.precio - b.precio);
+
+  let izquierda = 0;
+  let derecha = ordenados.length - 1;
+  let mejorPar = null;
+  let maxSuma = -1;
+
+  while (izquierda < derecha) {
+    const suma = ordenados[izquierda].precio + ordenados[derecha].precio;
+
+    if (suma <= presupuesto) {
+      if (suma > maxSuma) {
+        maxSuma = suma;
+        mejorPar = [ordenados[izquierda].producto, ordenados[derecha].producto];
+      }
+      izquierda++; // Buscar una suma mayor moviendo el puntero izquierdo hacia arriba
+    } else {
+      derecha--; // Reducir la suma moviendo el puntero derecho hacia abajo
+    }
+  }
+
+  return mejorPar;
+}
+
 
 
 module.exports = {
@@ -424,5 +498,6 @@ module.exports = {
   normalizarCiudad, valorVenta, totalVendido, unidadesVendidas,
   ventaMayor, ticketPromedio, ventasPorCiudad, totalVendidoM, unidadesVendidasM,
   ventasPorCiudadM, totalPorCiudad, unidadesPorProducto, rankingProductosPorValor,
-  topProductosPorValor, productoEstrellaPorCiudad, primerClienteUnico
+  topProductosPorValor, productoEstrellaPorCiudad, primerClienteUnico, mejorSemanaBruta,
+  mejorSemana, parMasCercano
 };

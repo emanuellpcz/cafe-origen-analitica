@@ -363,3 +363,31 @@ En `productoEstrellaPorCiudad()` utilicé un `Map` anidado para agrupar producto
 En `primerClienteUnico()` utilicé un mapa de frecuencias y dos recorridos para encontrar el primer cliente que aparece exactamente una vez.
 
 La principal conclusión es que las estructuras `Map` permiten almacenar y consultar información de manera eficiente. En los problemas trabajados, permitieron obtener soluciones de tiempo O(n) promedio, frente a la comparación por pares de la solución inicial de `comboRegalo()`, que tiene complejidad O(n²).
+
+## MiniReto 11: mejor semana y presupuesto
+
+Primeras tres ventanas (miles de pesos)
+
+```
+[320 410 280 390 510 620 700] 300 290   = 3230
+ 320 [410 280 390 510 620 700 300] 290  = 3230 - 320 + 300 = 3210
+ 320 410 [280 390 510 620 700 300 290]  = 3210 - 410 + 290 = 3090
+```
+
+La mejor semana empieza el día 24 de septiembre y suma 3.670. Fuerza bruta y ventana deslizante coinciden con septiembre y con 100.000 días al azar. Tiempos con 100.000 días: 0,15 ms la ventana y 0,79 ms la fuerza bruta. La diferencia es pequeña porque k es solo 7.
+
+Traza de parMasCercano con 100.000 (precios ordenados, en miles: 18 26 35 42 45 79 95 120)
+
+| izq | der | suma | qué hago |
+|---|---|---|---|
+| 18 | 120 | 138 | se pasa, bajo el derecho |
+| 18 | 95 | 113 | se pasa, bajo el derecho |
+| 18 | 79 | 97 | sirve, es la mejor; subo el izquierdo |
+| 26 | 79 | 105 | se pasa, bajo el derecho |
+| 26 | 45 | 71 | sirve pero es menor; subo el izquierdo |
+| 35 | 45 | 80 | menor; subo el izquierdo |
+| 42 | 45 | 87 | menor; subo el izquierdo y se cruzan |
+
+Resultado: Filtros de papel y Huila 1 kg. Con 140.000 da Sierra 500 g y Prensa francesa. Con 40.000 da null.
+
+mejorSemanaBruta es O(n·k). mejorSemana es O(n) porque cada día entra y sale de la suma una sola vez. parMasCercano es O(n log n) por el ordenamiento; el recorrido con punteros es O(n). Si k es mayor que los días, las dos funciones de semana devuelven índice -1 y total 0.
