@@ -391,3 +391,31 @@ Traza de parMasCercano con 100.000 (precios ordenados, en miles: 18 26 35 42 45 
 Resultado: Filtros de papel y Huila 1 kg. Con 140.000 da Sierra 500 g y Prensa francesa. Con 40.000 da null.
 
 mejorSemanaBruta es O(n·k). mejorSemana es O(n) porque cada día entra y sale de la suma una sola vez. parMasCercano es O(n log n) por el ordenamiento; el recorrido con punteros es O(n). Si k es mayor que los días, las dos funciones de semana devuelven índice -1 y total 0.
+
+
+Resumen Minireto #12
+
+1: Exploracion de datos
+
+2: Ciclos
+
+3: Metodos y agrupaciones
+
+4: Reporte
+
+5: Generador
+
+6: Diagnostico del reporte de lentitud
+
+7: Comparacion de memoria
+
+8: Informe de rendimiento
+
+9: Recurrentes con set y map
+
+10: Combos y frecuencias
+
+11: Mejor semana y presupuesto
+
+12: Informe final y lanzamiento
+

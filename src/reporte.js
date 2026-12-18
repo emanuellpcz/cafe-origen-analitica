@@ -1,7 +1,9 @@
 const { ventas } = require("./datos");
+const { catalogo } = require("./catalogo");
 const {
   valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio,
-  totalPorCiudad, unidadesPorProducto, rankingProductosPorValor, ventasDelDia,
+  totalPorCiudad, unidadesPorProducto, rankingProductosPorValor, ventasDelDia, primerClienteUnico,
+  mejorSemana, parMasCercano, comboRegalo
 } = require("./analitica");
 
 /**
@@ -14,6 +16,10 @@ function pesos(valor) {
     style: "currency", currency: "COP", maximumFractionDigits: 0,
   });
 }
+
+const args = process.argv.slice(2);
+const nArg = args[0] ? parseInt(args[0], 10) : null;
+const datasetActivo = nArg && !isNaN(nArg) ? generarVentas(nArg) : ventas;
 
 /**
  * Imprime los indicadores para todas las ventas o para un día filtrado.
@@ -56,3 +62,23 @@ console.table(rankingProductosPorValor(ventas, 3).map(([producto, total], indice
 for (const fecha of ["2026-09-04", "2026-09-07"]) {
   mostrarResumen("Resumen del " + fecha, ventasDelDia(ventas, fecha));
 }
+
+console.log("------------------------------------------------------------");
+console.log(" 7. ANÁLISIS COMERCIALES (Combos, Cupones y Rachas)");
+console.log("------------------------------------------------------------");
+const comboSugerido = comboRegalo(catalogo, 87000);
+console.log(` Combo regalo ($87.000):`, comboSugerido ? comboRegalo(catalogo, 87000) : "Sin combinación");
+
+const clienteCupon = primerClienteUnico(datasetActivo);
+console.log(` Primer cliente único para cupón: ${clienteCupon || "Ninguno"}`);
+
+// Simulación de racha semanal de 7 días (ej. con las primeras ventas o datos simulados)
+const ventasDiariasSimuladas = [320, 410, 280, 390, 510, 620, 700, 300, 290, 450, 480, 530, 610, 680, 350, 330, 420, 470, 560, 640, 710, 380, 360, 440, 500, 590, 650, 720, 400, 370];
+const mejorRacha = mejorSemana(ventasDiariasSimuladas, 7);
+console.log(` Mejor semana (7 días): Inicia en día ${mejorRacha.indiceInicio + 1} con un total de ${mejorRacha.total} miles COP`);
+
+const parIdeal = parMasCercano(catalogo, 100000);
+console.log(` Par más cercano a presupuesto ($100.000):`, parIdeal);
+
+console.timeEnd("Tiempo total de ejecución del reporte");
+console.log("============================================================");

@@ -499,5 +499,5 @@ module.exports = {
   ventaMayor, ticketPromedio, ventasPorCiudad, totalVendidoM, unidadesVendidasM,
   ventasPorCiudadM, totalPorCiudad, unidadesPorProducto, rankingProductosPorValor,
   topProductosPorValor, productoEstrellaPorCiudad, primerClienteUnico, mejorSemanaBruta,
-  mejorSemana, parMasCercano
+  mejorSemana, parMasCercano, comboRegalo
 };

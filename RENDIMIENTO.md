@@ -101,6 +101,12 @@ Para las demás consultas, el modelo conserva las cuatro ciudades, los cinco pro
 | `clientesRecurrentes` | 6.766,15 s |
 | `totalCiudadCadena` | 120,54 ms |
 | `totalCiudadUnaPasada` | 34,49 ms |
+| `primerClienteUnico` | 0,50 ms |
+| `comboRegaloBruto` | menos de 0,01 ms |
+| `comboRegalo` | menos de 0,01 ms |
+| `parMasCercano` | menos de 0,01 ms |
+| `mejorSemanaBruta` | 0,06 ms (10.000 días) |
+| `mejorSemana` | 0,01 ms (10.000 días) |
 
 ## Riesgos y plan de optimización
 
@@ -111,7 +117,15 @@ Para las demás consultas, el modelo conserva las cuatro ciudades, los cinco pro
 
 **Punto de comparación para el MiniReto 9.** En la muestra, la versión actual devuelve C01, C02 y C03. Una futura versión debe identificar los mismos códigos. Si cambia el orden en que los encuentra, compara copias ordenadas de sus resultados.
 
+## Comparación v0.1 y v1.0
 
+| Versión | 10.000 | 100.000 |
+|---|---|---|
+| v0.1 (cuatro secciones, sin recurrentes) | 23 ms | 90 ms |
+| v0.1 más recurrentes original | 405 ms | 72 s |
+| v1.0 (todas las secciones) | 41 ms | 140 ms |
+
+v0.1 se reconstruyó ejecutando solo las funciones de sus cuatro secciones. La segunda fila es la suma de las mediciones por separado. v1.0 es más lenta que v0.1 porque hace más cosas, pero frente a haber agregado los recurrentes originales la mejora es enorme. Ninguna función del reporte final es O(n²).
 
 
 
